@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import Combine
 
 struct ContentView: View {
     let pathService = PATHService()
@@ -15,31 +16,52 @@ struct ContentView: View {
     @Query private var items: [Item]
     @State private var lastUpdated: Date? = nil
     @State private var pathBoard: PATHBoard? = nil
+    @State private var serviceStatus: PATHServiceArrivalsState = .loading
+    @State private var alertsStatus: PATHServiceAlertsState = .loading
+    @State private var pathAlerts: PATHAlerts = []
+    @State private var showAlerts = false
 
     var body: some View {
         NavigationStack {
             List {
-                if let pathBoard {
-                    ForEach(pathBoard.stations) { station in
-                        Section(station.code.displayName) {
-                            ForEach(station.arrivals) { arrival in
-                                DestinationView(destination: arrival)
+                switch serviceStatus {
+                case .loading:
+                    ProgressView()
+                        .listRowBackground(Color.clear)
+                case .error:
+                    ContentUnavailableView("Arrival times not available",
+                                           image: "train.side.front.car")
+                case .loaded:
+                    if let pathBoard {
+                        ForEach(pathBoard.stations) { station in
+                            Section(station.code.displayName) {
+                                ForEach(station.arrivals) { arrival in
+                                    DestinationView(destination: arrival)
+                                }
                             }
                         }
                     }
-                } else {
-                    ContentUnavailableView("Arrival times not available",
-                                           image: "train.side.front.car")
                 }
             }
             .navigationTitle("PATH")
             .refreshable {
-                refreshData()
+                refreshArrivals()
             }
             .toolbar {
+                if !pathAlerts.isEmpty {
+                    ToolbarItem {
+                        Button {
+                            showAlerts = true
+                        } label: {
+                            Image(systemName: "exclamationmark.triangle")
+                        }
+
+                    }
+                }
+                
                 ToolbarItem {
                     Button {
-                        refreshData()
+                        refreshArrivals()
                     } label: {
                         Image(systemName: "arrow.clockwise")
                     }
@@ -57,31 +79,36 @@ struct ContentView: View {
             }
         }
         .onAppear {
-            refreshData()
+            refreshArrivals()
+            refreshAlerts()
+        }
+        .onReceive(
+            Timer.publish(every: 60, on: .main, in: .common).autoconnect()
+        ) { _ in
+            refreshArrivals()
         }
     }
     
-    private func refreshData() {
+    private func refreshArrivals() {
         Task {
             let arrivals = await pathService.arrivals()
             if let arrivals {
+                serviceStatus = .loaded
                 lastUpdated = Date.now
                 pathBoard = arrivals
+            } else {
+                serviceStatus = .error
             }
         }
     }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+    
+    private func refreshAlerts() {
+        Task {
+            let alerts = await pathService.alerts()
+            if let alerts {
+                alertsStatus = .loaded
+            } else {
+                alertsStatus = .error
             }
         }
     }
@@ -91,3 +118,4 @@ struct ContentView: View {
     ContentView()
         .modelContainer(for: Item.self, inMemory: true)
 }
+

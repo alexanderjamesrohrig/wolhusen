@@ -19,6 +19,7 @@ class PATHService {
     private let logger = Logger(subsystem: "com.alexanderrohrig.wolhusen",
                                 category: "PATHService")
     private let path = "https://www.panynj.gov/bin/portauthority/ridepath.json"
+    private let alertsPath = "https://www.panynj.gov/bin/portauthority/alerts?agency=PATH"
     
     var useLocalFile: Bool = false
     
@@ -40,6 +41,34 @@ class PATHService {
         }
         logger.debug("Stations :- \(decoded.results.description)")
         return PATHBoard.from(apiResponse: decoded)
+    }
+    
+    func alerts() async -> PATHAlerts? {
+        var data: Data = Data()
+        if useLocalFile {
+            guard let localData = try? local(fileName: "2026-06-19alerts") else {
+                return nil
+            }
+            data = localData
+        } else {
+            //TODO: talk to API
+            guard let localData = try? local(fileName: "2026-06-19alerts") else {
+                return nil
+            }
+            data = localData
+        }
+        guard let decoded = try? decodeAlerts(data: data) else {
+            return nil
+        }
+        logger.debug("Alerts :- \(decoded.alerts.count)")
+        let alerts = decoded.alerts.map {
+            PATHAlert(id: $0.messageid,
+                      date: $0.SentDate ?? "",
+                      title: $0.TemplateName ?? "",
+                      message: $0.SentMessage ?? "",
+                      thread: $0.ebid ?? 0)
+        }
+        return alerts
     }
     
     private func api() async throws -> Data {
@@ -70,6 +99,16 @@ class PATHService {
             throw PATHError.noData
         }
         return data
+    }
+    
+    private func decodeAlerts(data: Data) throws -> PATHAlertsResponse {
+        let decoder = JSONDecoder()
+        guard let decoded = try? decoder.decode(PATHAlertsResponse.self,
+                                                from: data) else {
+            logger.error("Cannot decode data")
+            throw PATHError.decodeFailure
+        }
+        return decoded
     }
     
     private func decode(data: Data) throws -> PATHResultsResponse {
