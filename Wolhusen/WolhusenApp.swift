@@ -30,3 +30,7 @@ struct WolhusenApp: App {
         .modelContainer(sharedModelContainer)
     }
 }
+
+extension WolhusenApp {
+    static let subsystem: String = "com.alexanderrohrig.wolhusen"
+}
