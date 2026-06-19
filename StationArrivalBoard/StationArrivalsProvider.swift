@@ -6,25 +6,25 @@
 //
 
 import WidgetKit
+import OSLog
 
 struct StationArrivalsProvider: AppIntentTimelineProvider {
+    private let logger = Logger(
+        subsystem: "com.alexanderrohrig.wolhusen.stationArrivalsBoard",
+        category: "StationArrivalsProvider")
+    
     typealias Entry = StationArrivalsEntry
     typealias Intent = ConfigurationAppIntent
     
     func placeholder(in context: Context) -> StationArrivalsEntry {
-        StationArrivalsEntry(
-            name: "Placeholder",
-            message: "",
-            date: Date.now)
+        StationArrivalsEntry.placeholder
     }
     
     func snapshot(
         for configuration: Intent,
         in context: Context
     ) async -> StationArrivalsEntry {
-        StationArrivalsEntry(name: "Snapshot",
-                    message: "",
-                    date: Date.now)
+        StationArrivalsEntry.snapshot
     }
     
     func timeline(

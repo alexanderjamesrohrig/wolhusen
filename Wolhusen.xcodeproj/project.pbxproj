@@ -6,14 +6,96 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C87D17F82EC6494F004F61EB /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C87D17F72EC6494F004F61EB /* WidgetKit.framework */; };
+		C87D17FA2EC6494F004F61EB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C87D17F92EC6494F004F61EB /* SwiftUI.framework */; };
+		C87D18072EC64950004F61EB /* StationArrivalBoardExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C87D17F52EC6494F004F61EB /* StationArrivalBoardExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C87D18052EC64950004F61EB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C87D17632EC617A5004F61EB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C87D17F42EC6494F004F61EB;
+			remoteInfo = StationArrivalBoardExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C87D180C2EC64950004F61EB /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C87D18072EC64950004F61EB /* StationArrivalBoardExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		C87D176B2EC617A5004F61EB /* Wolhusen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wolhusen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C87D17F52EC6494F004F61EB /* StationArrivalBoardExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StationArrivalBoardExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C87D17F72EC6494F004F61EB /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		C87D17F92EC6494F004F61EB /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C87D177E2EC61968004F61EB /* Exceptions for "Wolhusen" folder in "Wolhusen" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"2025-11-13T084806.json",
+				Info.plist,
+			);
+			target = C87D176A2EC617A5004F61EB /* Wolhusen */;
+		};
+		C87D180B2EC64950004F61EB /* Exceptions for "StationArrivalBoard" folder in "StationArrivalBoardExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C87D17F42EC6494F004F61EB /* StationArrivalBoardExtension */;
+		};
+		C87D180E2EC64996004F61EB /* Exceptions for "Wolhusen" folder in "StationArrivalBoardExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"Color+.swift",
+				Station.swift,
+			);
+			target = C87D17F42EC6494F004F61EB /* StationArrivalBoardExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		C87D177F2EC61968004F61EB /* Exceptions for "Wolhusen" folder in "Compile Sources" phase from "Wolhusen" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = C87D17672EC617A5004F61EB /* Sources */;
+			membershipExceptions = (
+				"2025-11-13T084806.json",
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C87D176D2EC617A5004F61EB /* Wolhusen */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C87D177E2EC61968004F61EB /* Exceptions for "Wolhusen" folder in "Wolhusen" target */,
+				C87D177F2EC61968004F61EB /* Exceptions for "Wolhusen" folder in "Compile Sources" phase from "Wolhusen" target */,
+				C87D180E2EC64996004F61EB /* Exceptions for "Wolhusen" folder in "StationArrivalBoardExtension" target */,
+			);
 			path = Wolhusen;
+			sourceTree = "<group>";
+		};
+		C87D17FB2EC6494F004F61EB /* StationArrivalBoard */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C87D180B2EC64950004F61EB /* Exceptions for "StationArrivalBoard" folder in "StationArrivalBoardExtension" target */,
+			);
+			path = StationArrivalBoard;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -26,6 +108,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C87D17F22EC6494F004F61EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C87D17FA2EC6494F004F61EB /* SwiftUI.framework in Frameworks */,
+				C87D17F82EC6494F004F61EB /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -33,6 +124,8 @@
 			isa = PBXGroup;
 			children = (
 				C87D176D2EC617A5004F61EB /* Wolhusen */,
+				C87D17FB2EC6494F004F61EB /* StationArrivalBoard */,
+				C87D17F62EC6494F004F61EB /* Frameworks */,
 				C87D176C2EC617A5004F61EB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,8 +134,18 @@
 			isa = PBXGroup;
 			children = (
 				C87D176B2EC617A5004F61EB /* Wolhusen.app */,
+				C87D17F52EC6494F004F61EB /* StationArrivalBoardExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C87D17F62EC6494F004F61EB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C87D17F72EC6494F004F61EB /* WidgetKit.framework */,
+				C87D17F92EC6494F004F61EB /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -55,10 +158,12 @@
 				C87D17672EC617A5004F61EB /* Sources */,
 				C87D17682EC617A5004F61EB /* Frameworks */,
 				C87D17692EC617A5004F61EB /* Resources */,
+				C87D180C2EC64950004F61EB /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C87D18062EC64950004F61EB /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C87D176D2EC617A5004F61EB /* Wolhusen */,
@@ -69,6 +174,28 @@
 			productName = Wolhusen;
 			productReference = C87D176B2EC617A5004F61EB /* Wolhusen.app */;
 			productType = "com.apple.product-type.application";
+		};
+		C87D17F42EC6494F004F61EB /* StationArrivalBoardExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C87D18082EC64950004F61EB /* Build configuration list for PBXNativeTarget "StationArrivalBoardExtension" */;
+			buildPhases = (
+				C87D17F12EC6494F004F61EB /* Sources */,
+				C87D17F22EC6494F004F61EB /* Frameworks */,
+				C87D17F32EC6494F004F61EB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C87D17FB2EC6494F004F61EB /* StationArrivalBoard */,
+			);
+			name = StationArrivalBoardExtension;
+			packageProductDependencies = (
+			);
+			productName = StationArrivalBoardExtension;
+			productReference = C87D17F52EC6494F004F61EB /* StationArrivalBoardExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -81,6 +208,9 @@
 				LastUpgradeCheck = 2610;
 				TargetAttributes = {
 					C87D176A2EC617A5004F61EB = {
+						CreatedOnToolsVersion = 26.1;
+					};
+					C87D17F42EC6494F004F61EB = {
 						CreatedOnToolsVersion = 26.1;
 					};
 				};
@@ -100,12 +230,20 @@
 			projectRoot = "";
 			targets = (
 				C87D176A2EC617A5004F61EB /* Wolhusen */,
+				C87D17F42EC6494F004F61EB /* StationArrivalBoardExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C87D17692EC617A5004F61EB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C87D17F32EC6494F004F61EB /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +260,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C87D17F12EC6494F004F61EB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C87D18062EC64950004F61EB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C87D17F42EC6494F004F61EB /* StationArrivalBoardExtension */;
+			targetProxy = C87D18052EC64950004F61EB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C87D17762EC617A6004F61EB /* Debug */ = {
@@ -244,8 +397,9 @@
 		C87D17792EC617A6004F61EB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = WolhusenIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 3865YC2YEY;
@@ -254,6 +408,9 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Wolhusen/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PATH;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -262,8 +419,7 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
@@ -288,8 +444,9 @@
 		C87D177A2EC617A6004F61EB /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = WolhusenIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 3865YC2YEY;
@@ -298,6 +455,9 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Wolhusen/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PATH;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -306,8 +466,7 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
@@ -321,6 +480,110 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.1;
+			};
+			name = Release;
+		};
+		C87D18092EC64950004F61EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3865YC2YEY;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StationArrivalBoard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = StationArrivalBoard;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexanderrohrig.Wolhusen.StationArrivalBoard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.1;
+			};
+			name = Debug;
+		};
+		C87D180A2EC64950004F61EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3865YC2YEY;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StationArrivalBoard/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = StationArrivalBoard;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexanderrohrig.Wolhusen.StationArrivalBoard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -346,6 +609,15 @@
 			buildConfigurations = (
 				C87D17792EC617A6004F61EB /* Debug */,
 				C87D177A2EC617A6004F61EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C87D18082EC64950004F61EB /* Build configuration list for PBXNativeTarget "StationArrivalBoardExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C87D18092EC64950004F61EB /* Debug */,
+				C87D180A2EC64950004F61EB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

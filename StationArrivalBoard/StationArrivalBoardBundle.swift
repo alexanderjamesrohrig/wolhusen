@@ -11,6 +11,6 @@ import SwiftUI
 @main
 struct StationArrivalBoardBundle: WidgetBundle {
     var body: some Widget {
-        StationArrivalBoard()
+        StationArrivalsWidget()
     }
 }

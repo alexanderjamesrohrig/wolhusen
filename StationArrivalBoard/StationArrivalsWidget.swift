@@ -15,8 +15,8 @@ struct StationArrivalsWidget: Widget {
         AppIntentConfiguration(
             kind: kind,
             intent: ConfigurationAppIntent.self,
-            provider: Provider()) { entry in
-            StationArrivalBoardEntryView(entry: entry)
+            provider: StationArrivalsProvider()) { entry in
+                StationArrivalsView(entry: entry)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
     }
