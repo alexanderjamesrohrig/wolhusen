@@ -9,38 +9,65 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
+    let pathService = PATHService()
+    
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Item]
+    @State private var lastUpdated: Date? = nil
+    @State private var pathBoard: PATHBoard? = nil
 
     var body: some View {
-        NavigationSplitView {
+        NavigationStack {
             List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+                if let pathBoard {
+                    ForEach(pathBoard.stations) { station in
+                        Section(station.code.displayName) {
+                            ForEach(station.arrivals) { arrival in
+                                DestinationView(destination: arrival)
+                            }
+                        }
                     }
+                } else {
+                    ContentUnavailableView("Arrival times not available",
+                                           image: "train.side.front.car")
                 }
-                .onDelete(perform: deleteItems)
             }
-#if os(macOS)
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-#endif
+            .navigationTitle("PATH")
+            .refreshable {
+                refreshData()
+            }
             .toolbar {
-#if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-#endif
                 ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
+                    Button {
+                        refreshData()
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
                     }
                 }
+                
+    #if DEBUG
+                ToolbarItem {
+                    Button {
+                        // TODO: Open DEBUG
+                    } label: {
+                        Image(systemName: "flag.2.crossed.fill")
+                    }
+                }
+    #endif
             }
-        } detail: {
-            Text("Select an item")
+        }
+        .onAppear {
+            refreshData()
+        }
+    }
+    
+    private func refreshData() {
+        Task {
+            let arrivals = await pathService.arrivals()
+            if let arrivals {
+                lastUpdated = Date.now
+                pathBoard = arrivals
+            }
         }
     }
 
