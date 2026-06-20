@@ -16,6 +16,10 @@ class PATHService {
         case urlRequestFailure
     }
     
+    enum Endpoint {
+        case arrivals, alerts
+    }
+    
     private let logger = Logger(subsystem: "com.alexanderrohrig.wolhusen",
                                 category: "PATHService")
     private let path = "https://www.panynj.gov/bin/portauthority/ridepath.json"
@@ -31,7 +35,7 @@ class PATHService {
             }
             data = localData
         } else {
-            guard let apiData = try? await api() else {
+            guard let apiData = try? await api(endpoint: .arrivals) else {
                 return nil
             }
             data = apiData
@@ -51,17 +55,16 @@ class PATHService {
             }
             data = localData
         } else {
-            //TODO: talk to API
-            guard let localData = try? local(fileName: "2026-06-19alerts") else {
+            guard let apiData = try? await api(endpoint: .alerts) else {
                 return nil
             }
-            data = localData
+            data = apiData
         }
         guard let decoded = try? decodeAlerts(data: data) else {
             return nil
         }
-        logger.debug("Alerts :- \(decoded.alerts.count)")
-        let alerts = decoded.alerts.map {
+        logger.debug("Alerts :- \(decoded.count)")
+        let alerts = decoded.map {
             PATHAlert(id: $0.messageid,
                       date: $0.SentDate ?? "",
                       title: $0.TemplateName ?? "",
@@ -71,8 +74,15 @@ class PATHService {
         return alerts
     }
     
-    private func api() async throws -> Data {
-        guard let url = URL(string: path) else {
+    private func api(endpoint: Endpoint) async throws -> Data {
+        var pathString: String
+        switch endpoint {
+        case .arrivals:
+            pathString = path
+        case .alerts:
+            pathString = alertsPath
+        }
+        guard let url = URL(string: pathString) else {
             throw PATHError.invalidURL
         }
         let request = URLRequest(url: url)
@@ -101,9 +111,9 @@ class PATHService {
         return data
     }
     
-    private func decodeAlerts(data: Data) throws -> PATHAlertsResponse {
+    private func decodeAlerts(data: Data) throws -> [PATHAlertResponse] {
         let decoder = JSONDecoder()
-        guard let decoded = try? decoder.decode(PATHAlertsResponse.self,
+        guard let decoded = try? decoder.decode([PATHAlertResponse].self,
                                                 from: data) else {
             logger.error("Cannot decode data")
             throw PATHError.decodeFailure

@@ -13,7 +13,15 @@ struct AlertsView: View {
     var body: some View {
         List {
             ForEach(alerts) { alert in
-                
+                VStack(alignment: .leading, spacing: 20) {
+                    Text(alert.title)
+                        .font(.headline)
+                    
+                    Text(alert.message)
+                    
+                    Text(alert.date)
+                        .font(.caption)
+                }
             }
         }
     }

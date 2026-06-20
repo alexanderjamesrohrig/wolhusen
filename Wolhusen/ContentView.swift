@@ -47,6 +47,10 @@ struct ContentView: View {
             .refreshable {
                 refreshArrivals()
             }
+            .sheet(isPresented: $showAlerts) {
+                AlertsView(alerts: pathAlerts)
+                    .presentationDragIndicator(.visible)
+            }
             .toolbar {
                 if !pathAlerts.isEmpty {
                     ToolbarItem {
@@ -54,6 +58,7 @@ struct ContentView: View {
                             showAlerts = true
                         } label: {
                             Image(systemName: "exclamationmark.triangle")
+                                .foregroundStyle(Color.orange)
                         }
 
                     }
@@ -67,7 +72,7 @@ struct ContentView: View {
                     }
                 }
                 
-    #if DEBUG
+#if DEBUG
                 ToolbarItem {
                     Button {
                         // TODO: Open DEBUG
@@ -75,7 +80,7 @@ struct ContentView: View {
                         Image(systemName: "flag.2.crossed.fill")
                     }
                 }
-    #endif
+#endif // DEBUG
             }
         }
         .onAppear {
@@ -107,6 +112,7 @@ struct ContentView: View {
             let alerts = await pathService.alerts()
             if let alerts {
                 alertsStatus = .loaded
+                pathAlerts = alerts
             } else {
                 alertsStatus = .error
             }
